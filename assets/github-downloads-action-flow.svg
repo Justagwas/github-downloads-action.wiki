@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="690" viewBox="0 0 1500 690" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Downloads Action data flow</title>
+  <desc id="desc">A diagram showing how a scheduled or manual workflow queries GitHub release assets, sums current counters, merges a daily snapshot, computes rolling statistics, publishes static files, and supplies badges or README charts.</desc>
+  <defs>
+    <filter id="flowGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="longFlow" x1="1398" y1="315" x2="102" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9b8cff"/>
+      <stop offset="0.48" stop-color="#39bff1"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="progress" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.55" stop-color="#39bff1"/>
+      <stop offset="1" stop-color="#9b8cff"/>
+    </linearGradient>
+    <style>
+      .bg{fill:#07111f}.card{fill:#111e31;stroke-width:1.5}.title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#edf4ff}.subtitle{font:400 13px 'Segoe UI',Arial,sans-serif;fill:#9fb0c8}.step{font:700 12px 'Segoe UI',Arial,sans-serif;fill:#dcecff}.boxTitle{font:700 16px 'Segoe UI',Arial,sans-serif;fill:#edf4ff}.body{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#aebed3}.mono{font:500 12px Consolas,'SFMono-Regular',monospace;fill:#d9e7f7}.footer{font:600 12px 'Segoe UI',Arial,sans-serif;fill:#d6e3f4}.muted{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#91a2ba}.track{fill:none;stroke:#182941;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.flow{fill:none;stroke:#b8eaf7;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#flowGlow)}.turn{fill:none;stroke:url(#longFlow);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#flowGlow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1500" height="690" rx="20"/>
+  <text class="title" x="54" y="53">From release counters to badges and charts</text>
+  <text class="subtitle" x="54" y="80">One workflow run turns GitHub's current asset totals into dated snapshots and static branch outputs</text>
+
+  <!-- Connectors are drawn behind the cards. -->
+  <path class="track" d="M389 217 H405"/><path class="flow" d="M389 217 H405"/>
+  <path class="track" d="M742 217 H758"/><path class="flow" d="M742 217 H758"/>
+  <path class="track" d="M1095 217 H1111"/><path class="flow" d="M1095 217 H1111"/>
+  <path class="track" d="M1398 315 V334 Q1398 350 1382 350 H118 Q102 350 102 366 V380"/><path class="turn" d="M1398 315 V334 Q1398 350 1382 350 H118 Q102 350 102 366 V380"/>
+  <path class="track" d="M389 476 H405"/><path class="flow" d="M389 476 H405"/>
+  <path class="track" d="M742 476 H758"/><path class="flow" d="M742 476 H758"/>
+  <path class="track" d="M1095 476 H1111"/><path class="flow" d="M1095 476 H1111"/>
+
+  <g>
+    <rect class="card" x="49" y="121" width="340" height="194" rx="15" stroke="#26aee8"/>
+    <circle cx="83" cy="154" r="17" fill="#174967"/><text class="step" x="79" y="159">1</text>
+    <text class="boxTitle" x="110" y="160">Start workflow</text>
+    <text class="body" x="71" y="201">Schedule or workflow_dispatch</text>
+    <text class="mono" x="71" y="226">daily or hourly profile</text>
+    <circle cx="116" cy="269" r="27" fill="#0a1626" stroke="#2c4966"/>
+    <path d="M116 253 V270 L129 279" fill="none" stroke="#39bff1" stroke-width="3" stroke-linecap="round"/>
+    <path d="M164 258 H326 M164 275 H294" stroke="#34516d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect class="card" x="405" y="121" width="337" height="194" rx="15" stroke="#2dbfc2"/>
+    <circle cx="439" cy="154" r="17" fill="#17535a"/><text class="step" x="435" y="159">2</text>
+    <text class="boxTitle" x="466" y="160">Resolve repository</text>
+    <text class="body" x="427" y="201">Owner · repository · token</text>
+    <text class="mono" x="427" y="226">read releases · write branch</text>
+    <rect x="428" y="249" width="102" height="37" rx="8" fill="#0a1626" stroke="#2d6267"/>
+    <circle cx="450" cy="267.5" r="8" fill="#2dd4bf"/><path d="M466 262 H512 M466 274 H496" stroke="#3d6674" stroke-width="4" stroke-linecap="round"/>
+    <path d="M555 254 H694 M555 270 H669 M555 286 H708" stroke="#315464" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect class="card" x="758" y="121" width="337" height="194" rx="15" stroke="#8a7be8"/>
+    <circle cx="792" cy="154" r="17" fill="#393769"/><text class="step" x="788" y="159">3</text>
+    <text class="boxTitle" x="819" y="160">Read release assets</text>
+    <text class="body" x="780" y="201">Paginated GitHub Releases API</text>
+    <text class="mono" x="780" y="226">asset.download_count</text>
+    <rect x="782" y="248" width="273" height="14" rx="4" fill="#262b56"/><rect x="782" y="271" width="223" height="14" rx="4" fill="#343269"/><rect x="782" y="294" width="177" height="10" rx="4" fill="#454083"/>
+    <circle cx="1029" cy="255" r="5" fill="#9b8cff"/><circle cx="980" cy="278" r="5" fill="#9b8cff"/><circle cx="936" cy="299" r="4" fill="#9b8cff"/>
+  </g>
+  <g>
+    <rect class="card" x="1111" y="121" width="340" height="194" rx="15" stroke="#d8a916"/>
+    <circle cx="1145" cy="154" r="17" fill="#5a4b20"/><text class="step" x="1141" y="159">4</text>
+    <text class="boxTitle" x="1172" y="160">Sum current counters</text>
+    <text class="body" x="1133" y="201">All returned release assets</text>
+    <text class="mono" x="1133" y="226">total = Σ download_count</text>
+    <rect x="1135" y="255" width="64" height="30" rx="6" fill="#0a1626" stroke="#64562b"/><text class="mono" x="1152" y="275">146</text>
+    <text class="boxTitle" x="1212" y="276">+</text>
+    <rect x="1234" y="255" width="64" height="30" rx="6" fill="#0a1626" stroke="#64562b"/><text class="mono" x="1251" y="275">892</text>
+    <text class="boxTitle" x="1311" y="276">=</text>
+    <rect x="1333" y="250" width="85" height="40" rx="7" fill="#e3b51d" opacity=".9"/><text class="mono" x="1351" y="275" fill="#111827">1,038</text>
+  </g>
+
+  <g>
+    <rect class="card" x="49" y="380" width="340" height="194" rx="15" stroke="#2dbfc2"/>
+    <circle cx="83" cy="413" r="17" fill="#17535a"/><text class="step" x="79" y="418">5</text>
+    <text class="boxTitle" x="110" y="419">Merge UTC snapshot</text>
+    <text class="body" x="71" y="460">One cumulative total per date</text>
+    <text class="mono" x="71" y="485">rolling window · default 45 days</text>
+    <path d="M74 544 H345" stroke="#29435b" stroke-width="3"/>
+    <rect x="85" y="532" width="9" height="12" fill="#2dd4bf"/><rect x="109" y="527" width="9" height="17" fill="#36c5d2"/><rect x="133" y="522" width="9" height="22" fill="#39bff1"/><rect x="157" y="517" width="9" height="27" fill="#53aef4"/><rect x="181" y="512" width="9" height="32" fill="#6f9af5"/><rect x="205" y="507" width="9" height="37" fill="#858bf3"/><rect x="229" y="502" width="9" height="42" fill="#9b8cff"/>
+  </g>
+  <g>
+    <rect class="card" x="405" y="380" width="337" height="194" rx="15" stroke="#8a7be8"/>
+    <circle cx="439" cy="413" r="17" fill="#393769"/><text class="step" x="435" y="418">6</text>
+    <text class="boxTitle" x="466" y="419">Calculate rolling metrics</text>
+    <text class="body" x="427" y="460">Current total minus dated baseline</text>
+    <text class="mono" x="427" y="485">day · week · month · partial</text>
+    <rect x="428" y="511" width="82" height="34" rx="7" fill="#0a1626" stroke="#444078"/><text class="mono" x="445" y="533">1 day</text>
+    <rect x="526" y="511" width="82" height="34" rx="7" fill="#0a1626" stroke="#444078"/><text class="mono" x="541" y="533">7 days</text>
+    <rect x="624" y="511" width="88" height="34" rx="7" fill="#0a1626" stroke="#444078"/><text class="mono" x="636" y="533">30 days</text>
+  </g>
+  <g>
+    <rect class="card" x="758" y="380" width="337" height="194" rx="15" stroke="#26aee8"/>
+    <circle cx="792" cy="413" r="17" fill="#174967"/><text class="step" x="788" y="418">7</text>
+    <text class="boxTitle" x="819" y="419">Publish static files</text>
+    <text class="body" x="780" y="460">Output branch · validated paths</text>
+    <text class="mono" x="780" y="485">downloads.json · optional SVGs</text>
+    <path d="M782 535 H1065" stroke="#29405d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M803 507 h31 l8 9 h56 v32 h-95z" fill="#174967" stroke="#39bff1" stroke-width="2"/>
+    <rect x="918" y="506" width="136" height="42" rx="6" fill="#0a1626" stroke="#315875"/><path d="M932 536 l25-16 20 9 27-13 34 20" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <rect class="card" x="1111" y="380" width="340" height="194" rx="15" stroke="#8a7be8"/>
+    <circle cx="1145" cy="413" r="17" fill="#393769"/><text class="step" x="1141" y="418">8</text>
+    <text class="boxTitle" x="1172" y="419">Display the result</text>
+    <text class="body" x="1133" y="460">README badges and chart embeds</text>
+    <text class="mono" x="1133" y="485">static reads · no API server</text>
+    <rect x="1135" y="511" width="132" height="30" rx="6" fill="#0a1626" stroke="#49457d"/><rect x="1144" y="520" width="37" height="12" rx="4" fill="#2a526a"/><rect x="1181" y="520" width="76" height="12" rx="4" fill="url(#progress)"/>
+    <rect x="1281" y="506" width="137" height="40" rx="6" fill="#0a1626" stroke="#49457d"/><path d="M1293 536 l27-18 22 8 25-14 38 24" fill="none" stroke="#9b8cff" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <text class="footer" x="54" y="646">The GitHub API is queried by workflow runs, not by every badge or chart request.</text>
+  <text class="muted" x="1446" y="646" text-anchor="end">Range values are snapshot deltas, not event logs.</text>
+</svg>
